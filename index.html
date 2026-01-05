@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamShare | Live WebRTC</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="">
+
+  <!-- Background Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- Main Container -->
+  <main class="app-container">
+    
+    <!-- Header -->
+    <header class="glass-header">
+      <div class="logo"><i class="fa-solid fa-bolt"></i> StreamShare</div>
+      <button class="about-btn" onclick="toggleAbout()"><i class="fa-solid fa-circle-question"></i></button>
+    </header>
+
+    <!-- CREATOR VIEW: LANDING -->
+    <section id="creator-landing" class="view-section">
+      <div class="hero-content">
+        <h1>Share Your Screen<br>Instantly.</h1>
+        <p>Zero latency. No sign-up. Just share.</p>
+        
+        <button id="createBtn" class="btn-primary glass-btn-lg">
+          <i class="fa-solid fa-desktop"></i> Start Sharing
+        </button>
+      </div>
+    </section>
+
+    <!-- CREATOR VIEW: DASHBOARD (Active) -->
+    <section id="creator-dashboard" class="view-section">
+      <div class="glass-card">
+        <h3><div class="pulse-dot"></div> Live Session</h3>
+        
+        <div class="qr-wrapper">
+          <div id="qrCode"></div>
+        </div>
+
+        <div class="room-details">
+          <div class="id-wrapper">
+            <span class="label">Room ID</span>
+            <div class="code-box">
+              <span id="roomId">Generating...</span>
+              <button id="copyIdBtn"><i class="fa-regular fa-copy"></i></button>
+            </div>
+          </div>
+          
+          <div class="share-grid">
+            <a id="shareWhatsapp" target="_blank" class="share-icon wa"><i class="fa-brands fa-whatsapp"></i></a>
+            <a id="shareFacebook" target="_blank" class="share-icon fb"><i class="fa-brands fa-facebook-f"></i></a>
+            <button id="shareNative" class="share-icon native"><i class="fa-solid fa-share-nodes"></i></button>
+            <button id="copyLinkBtn" class="share-icon copy"><i class="fa-solid fa-link"></i></button>
+          </div>
+
+          <!-- Hidden Input for Logic -->
+          <input id="shareLinkInput" type="hidden">
+        </div>
+        
+        <button onclick="location.reload()" class="btn-danger glass-btn-sm">Stop Sharing</button>
+      </div>
+    </section>
+
+    <!-- JOINER VIEW: LANDING -->
+    <section id="joiner-landing" class="view-section">
+      <div class="glass-card login-card">
+        <div class="icon-circle"><i class="fa-solid fa-satellite-dish"></i></div>
+        <h2>Join Stream</h2>
+        <p>You are about to join a live screen share session.</p>
+        
+        <!-- Input is autofilled but kept for architecture -->
+        <input id="roomInput" placeholder="Room ID" class="glass-input">
+        
+        <button id="joinBtn" class="btn-primary glass-btn-lg">
+          Connect Now <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- JOINER VIEW: OVERLAY CONTROLS -->
+    <div id="joiner-controls" class="floating-controls hidden">
+      <button onclick="toggleAbout()" class="control-btn"><i class="fa-solid fa-info"></i></button>
+      <button id="shareStreamBtn" class="control-btn"><i class="fa-solid fa-share-nodes"></i></button>
+      <button onclick="location.reload()" class="control-btn danger"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+
+  </main>
+
+  <!-- VIDEO LAYERS -->
+  <!-- Local Video: Hidden for Creator -->
+  <video id="localVideo" class="hidden-video" autoplay muted playsinline></video>
+  
+  <!-- Remote Video: Fullscreen for Joiner -->
+  <video id="remoteVideo" class="fullscreen-video" autoplay playsinline></video>
+
+  <!-- ABOUT MODAL -->
+  <div id="aboutModal" class="modal-overlay hidden">
+    <div class="glass-modal">
+      <button class="close-modal" onclick="toggleAbout()">&times;</button>
+      <h4>StreamShare</h4>
+<p>
+  StreamShare is a modern, browser-based screen sharing experience built with 
+  <strong>WebRTC</strong> and <strong>Firebase</strong>.  
+  No downloads. No sign-ups. Just instant, secure, real-time screen sharing —
+  directly from one browser to another.
+</p>
+
+<p>
+  Designed with a role-based flow, the creator focuses only on sharing,
+  while viewers get a clean, immersive fullscreen experience.
+  Fast, minimal, and privacy-first.
+</p>
+
+<div class="dev-profile">
+  <div class="avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+  <div class="info">
+    <strong>Jaswant Yadav</strong>
+    <span>Frontend Architect & Web Developer</span>
+  </div>
+</div>
+
+<div class="social-row">
+  <a href="https://instagram.com/jaswant_0707" target="_blank" title="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+  <a href="mailto:jaswanty132@gmail.com" title="Email">
+    <i class="fa-solid fa-envelope"></i>
+  </a>
+</div>
+
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+  
+  <!-- UI Logic -->
+  <script>
+    function toggleAbout() {
+      document.getElementById('aboutModal').classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>

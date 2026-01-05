@@ -1,0 +1,439 @@
+:root {
+  --primary: #8b5cf6;
+  --secondary: #3b82f6;
+  --danger: #ef4444;
+  --dark: #0f172a;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Gradients */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  opacity: 0.6;
+  animation: float 20s infinite;
+}
+
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--primary);
+  top: -100px;
+  left: -100px;
+}
+
+.blob-2 {
+  width: 300px;
+  height: 300px;
+  background: var(--secondary);
+  bottom: -50px;
+  right: -50px;
+  animation-delay: -5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, 50px); }
+  70% { transform: translate(-20px, 20px); }
+}
+
+/* Base Layout */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  z-index: 10;
+  position: relative;
+}
+
+.glass-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -1px;
+  background: linear-gradient(to right, #fff, #cbd5e1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-btn {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.view-section.hidden {
+  display: none !important;
+}
+
+/* Components */
+.glass-card {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  padding: 2.5rem;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-btn-lg {
+  width: 100%;
+  padding: 1.2rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 16px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 2rem;
+  box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.4);
+  transition: transform 0.2s;
+}
+
+.glass-btn-lg:active {
+  transform: scale(0.98);
+}
+
+.glass-input {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: white;
+  margin: 1.5rem 0;
+  text-align: center;
+  font-size: 1.1rem;
+  outline: none;
+}
+
+/* Creator View Styles */
+.hero-content h1 {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: linear-gradient(to bottom, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--danger);
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: pulse-red 2s infinite;
+}
+
+.qr-wrapper {
+  background: white;
+  padding: 1rem;
+  border-radius: 16px;
+  width: fit-content;
+  margin: 2rem auto;
+}
+
+.room-details {
+  background: rgba(0,0,0,0.2);
+  border-radius: 16px;
+  padding: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.id-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.code-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.code-box span {
+  font-family: monospace;
+  font-size: 1.2rem;
+  color: var(--secondary);
+}
+
+.code-box button {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.share-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.share-icon {
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-size: 1.2rem;
+  transition: transform 0.2s;
+  text-decoration: none;
+}
+
+.wa { background: #25D366; }
+.fb { background: #1877F2; }
+.native { background: #475569; }
+.copy { background: #334155; }
+
+/* Video Handling */
+.hidden-video {
+  display: none !important;
+}
+
+.fullscreen-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+  z-index: 5;
+  display: none;
+}
+
+/* Joiner Controls Overlay */
+.floating-controls {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  display: flex;
+  gap: 1.5rem;
+  z-index: 20;
+  border: 1px solid var(--glass-border);
+  transition: opacity 0.3s;
+}
+
+.floating-controls:hover { opacity: 1; }
+
+.control-btn {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.control-btn.danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end; /* Bottom sheet on mobile */
+  z-index: 100;
+}
+
+.modal-overlay.hidden { display: none; }
+
+.glass-modal {
+  background: #1e293b;
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  border-radius: 24px 24px 0 0;
+  text-align: center;
+  position: relative;
+  animation: slideUp 0.3s;
+}
+
+.close-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.dev-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(0,0,0,0.2);
+  padding: 1rem;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.social-row {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-size: 1.5rem;
+}
+
+.social-row a { color: #94a3b8; transition: color 0.3s; }
+.social-row a:hover { color: var(--primary); }
+
+@media (min-width: 768px) {
+  .hero-content h1 { font-size: 5rem; }
+  .modal-overlay { align-items: center; } /* Center modal on desktop */
+  .glass-modal { border-radius: 24px; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes pulse-red {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* ------------------------------------------------ */
+/* STRICT STATE-BASED VISIBILITY (Fixes UI Bug)     */
+/* ------------------------------------------------ */
+
+/* Default: Hide all main views initially */
+.view-section {
+  display: none;
+}
+
+/* 1. CREATOR MODE */
+/* Show Landing by default in Creator Mode */
+body.mode-creator #creator-landing {
+  display: flex;
+}
+
+/* When Sharing Active: Hide Landing, Show Dashboard */
+body.mode-creator.sharing-active #creator-landing {
+  display: none;
+}
+body.mode-creator.sharing-active #creator-dashboard {
+  display: flex; /* Makes dashboard visible */
+}
+
+/* 2. JOINER MODE */
+/* Show Joiner Landing by default in Joiner Mode */
+body.mode-joiner #joiner-landing {
+  display: flex;
+}
+
+/* When Viewing Active: Hide Landing, Show Video/Controls */
+body.mode-joiner.viewing-active #joiner-landing {
+  display: none;
+}
+body.mode-joiner.viewing-active #remoteVideo {
+  display: block;
+}
+body.mode-joiner.viewing-active #joiner-controls {
+  display: flex;
+}
+body.mode-joiner.viewing-active .app-container {
+  display: none; /* Hides the glass container to show fullscreen video */
+}
+
+/* Utility to override generic hidden if needed, but not for main views */
+.hidden {
+  display: none !important;
+}
+
